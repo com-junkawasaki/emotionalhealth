@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-emotionalhealth-v1",
+  "ontologyApiName": "comJunkawasakiEmotionalhealth",
+  "ontologySha256": "022483fd22ff259a73481e463fa6c30d8ff363a516385e2fac11e200ebd93619",
+  "ontologyMetadataSha256": "f495e15929e74054c518c7849e1649d4a46224c974a2e138b2c8163598094b10",
+  "sdkTreeSha256": "e72b025507f239b80b897b4f0ebe8dcd43ab1cbd4207bbe97795cea47a6c70fe",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7cd39d989b196039623d0890fcbe94c854b062ba36693ced66db0f2672510b52"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "144c487e5b5fe2aa5efc55805d83757923778d99960dce8a4d1fab487e7c6f3c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a46f3e89c630dd0ecbb1f515bfc6a8638f1a9ec05282c187fe80e68d8b757f2f"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCopingStrategy.ts",
+      "sha256": "aa8384a8832387990983ee03e8fe07ef6ef2c6a96dd41973c3ae9b5cb18802fa"
+    },
+    {
+      "path": "sdk/ontology/actions/detectMoodPattern.ts",
+      "sha256": "722d561e7a8d93a371da8f43b22a753d899cf45fef6dcb5c6dcd29dd3a3c9360"
+    },
+    {
+      "path": "sdk/ontology/actions/flagForReview.ts",
+      "sha256": "eff3c82c54595145fc80b9579235b43efeb5803d7a7f7ffa0733db1ec1d87eb1"
+    },
+    {
+      "path": "sdk/ontology/actions/logSupportSession.ts",
+      "sha256": "8a97b7d71d4a2c769b9c84e294d04befc6064538de573b58791bd1ea7fbe2a4b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEmotionalState.ts",
+      "sha256": "1c97ff87f62bf415b643646ef60b8c19d825bd85fb75f80e80c46dd73e5e311b"
+    },
+    {
+      "path": "sdk/ontology/actions/updateIndicatorValue.ts",
+      "sha256": "4a5b832ad124167fca46ec789e7d432df3693a7bbf10e61c55aac6462078221a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "313f99613b3741903ba4436ecebe5594d51b303f472929917ec1c42ffe3f6c75"
+    },
+    {
+      "path": "sdk/ontology/objects/CopingStrategy.ts",
+      "sha256": "e64cd63f14152b079d773b7098bed685bfc56c371282c3bf1278a31bc6117fd0"
+    },
+    {
+      "path": "sdk/ontology/objects/EmotionalResource.ts",
+      "sha256": "376e774e30993987239011c4832eb1cdc4941d833308151ed107e70dc3b64812"
+    },
+    {
+      "path": "sdk/ontology/objects/EmotionalState.ts",
+      "sha256": "7f3c48637e14db33971e4277d6938e1b2e85bf17b2a93eb49d9b9376a6da93bb"
+    },
+    {
+      "path": "sdk/ontology/objects/MoodPattern.ts",
+      "sha256": "18a58a243b52cc47c9875a5e1b0eae867cb20c85c6f70bf56ae768db828a5d5c"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6fc6559869da05820896bbd87b3ea1c5d05c951cb091e314b5c5f1be037354f8"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ccfd7a55359fa44c7e4893c3e6d90ee28f754a161ef05ed2ebd54af9cbcc7772"
+    },
+    {
+      "path": "sdk/ontology/objects/SupportSession.ts",
+      "sha256": "f495441769893dc8d1b9150e144da381eae6b029ee02ad633651c97bf3b40f65"
+    },
+    {
+      "path": "sdk/ontology/objects/WellbeingIndicator.ts",
+      "sha256": "26ebe75a594d7f90692f7b23c0389a8d9bbf2374021f632e055e788c735d9983"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
