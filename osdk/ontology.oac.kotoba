@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/emotionalhealth
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.emotionalhealth.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/emotionalhealth")
+  (:iri-base "https://itonami.cloud/ns/emotional-health#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :emotional-health/EmotionalState
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/moodLevel :emotional-health/energyLevel :emotional-health/stressLevel :emotional-health/recordedAt :emotional-health/isFlaggedForReview])
+    (:invariant "moodLevel, energyLevel, and stressLevel must each be between 1 and 10 inclusive")
+    (:meaning "Immutable record of a single emotional moment"))
+
+  (class :emotional-health/CopingStrategy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/strategyName :emotional-health/strategyCategory :emotional-health/effectivenessScore :emotional-health/usageCount :emotional-health/isActive])
+    (:invariant "effectivenessScore must be between 0.0 and 1.0 and usageCount must be non-negative")
+    (:meaning "Governed catalog of approved coping techniques"))
+
+  (class :emotional-health/SupportSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/sessionType :emotional-health/durationMinutes :emotional-health/startedAt :emotional-health/endedAt :emotional-health/satisfactionRating])
+    (:invariant "endedAt must be after startedAt and durationMinutes must be positive")
+    (:meaning "Audit trail of support interactions"))
+
+  (class :emotional-health/WellbeingIndicator
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/indicatorName :emotional-health/currentValue :emotional-health/targetValue :emotional-health/trendDirection :emotional-health/lastUpdated])
+    (:invariant "trendDirection must be one of improving, stable, or declining")
+    (:meaning "Longitudinal tracking of health indicators"))
+
+  (class :emotional-health/EmotionalResource
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/resourceTitle :emotional-health/resourceType :emotional-health/difficultyLevel :emotional-health/isPublished :emotional-health/publishedAt])
+    (:invariant "frequencyPerWeek must be non-negative and averageIntensity must be between 0.0 and 10.0")
+    (:meaning "Pattern recognition engine for recurring emotional states"))
+
+  (class :emotional-health/MoodPattern
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :emotional-health/entityId)
+    (:required [:emotional-health/entityId :emotional-health/patternLabel :emotional-health/frequencyPerWeek :emotional-health/averageIntensity :emotional-health/detectedAt :emotional-health/isUnderMonitoring])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An identified recurring emotional pattern derived from aggregated emotional state data."))
+
+  (relation :emotional-health/hasEmotionalState
+    (:from :emotional-health/WellbeingIndicator)
+    (:to :emotional-health/EmotionalState)
+    (:foreign-key :emotional-health/entityId))
+
+  (relation :emotional-health/appliesCopingStrategy
+    (:from :emotional-health/EmotionalState)
+    (:to :emotional-health/CopingStrategy)
+    (:foreign-key :emotional-health/entityId))
+
+  (relation :emotional-health/participatedInSession
+    (:from :emotional-health/CopingStrategy)
+    (:to :emotional-health/SupportSession)
+    (:foreign-key :emotional-health/entityId))
+
+  (relation :emotional-health/referencesResource
+    (:from :emotional-health/SupportSession)
+    (:to :emotional-health/EmotionalResource)
+    (:foreign-key :emotional-health/entityId))
+
+  (relation :emotional-health/exhibitsPattern
+    (:from :emotional-health/EmotionalState)
+    (:to :emotional-health/MoodPattern)
+    (:foreign-key :emotional-health/entityId))
+
+  (cross-relation :emotional-health/emotionalHealthToRepositoryAnchor
+    (:from :emotional-health/EmotionalState)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :emotional-health/repositoryAnchorId))
+
+  (cross-relation :emotional-health/emotionalHealthToCanonicalParent
+    (:from :emotional-health/EmotionalState)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :emotional-health/canonicalTargetId))
+
+  (action :emotional-health/record-emotional-state
+    (:target :emotional-health/EmotionalState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new emotional state record with mood, energy, and stress ratings."))
+
+  (action :emotional-health/flag-for-review
+    (:target :emotional-health/EmotionalState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an emotional state record as requiring follow-up attention."))
+
+  (action :emotional-health/update-indicator-value
+    (:target :emotional-health/WellbeingIndicator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the current value and trend direction of a wellbeing indicator."))
+
+  (action :emotional-health/log-support-session
+    (:target :emotional-health/SupportSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new support session with type, duration, and satisfaction rating."))
+
+  (action :emotional-health/activate-coping-strategy
+    (:target :emotional-health/CopingStrategy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a coping strategy in the active catalog for use."))
+
+  (action :emotional-health/detect-mood-pattern
+    (:target :emotional-health/MoodPattern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a mood pattern based on aggregated emotional state data."))
+
+)
